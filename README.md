@@ -23,6 +23,7 @@ website/
 ├── sitemap.xml  robots.txt  favicon.svg
 ├── _headers                   Cloudflare Pages headers: noindex on *.pages.dev, security, font caching
 scripts/check-links.js         Verifies every local link resolves (used by CI)
+scripts/check-search-basics.js Same basics, fetched from the served site
 scripts/check-seo.js           Titles, descriptions, canonicals, sitemap and schema hooks (used by CI)
 lighthouserc.json              Lighthouse CI thresholds (95+ mobile)
 docs/seo/                      SEO plan, launch checklist and work orders for the hosting engineer
@@ -95,8 +96,12 @@ root.
 * `node scripts/check-seo.js website` verifies every page has a unique title
   and description, one `h1`, a canonical URL matching its path, Open Graph
   tags and a `data-schema` hook, and that the sitemap and pages match.
+* `node scripts/check-search-basics.js` fetches `robots.txt`, `sitemap.xml`
+  and every listed page from the live site and lists any missing or repeated
+  title or description. Pass `website` or a preview URL to check that instead.
+* `python3 -m pytest tests` tests that check (needs Node and pytest).
 * `node --check website/js/*.js` catches syntax errors.
-* The `Website` GitHub Actions workflow runs both, plus Lighthouse CI on
+* The `Website` GitHub Actions workflow runs `check-links.js`, `check-seo.js` and the syntax check, plus Lighthouse CI on
   mobile with performance, accessibility and SEO required at 95 or higher.
 
 ## Search
