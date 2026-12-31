@@ -1,5 +1,6 @@
 # Local tooling output
 node_modules/
+__pycache__/
 .lighthouseci/
 
 # IDE / OS

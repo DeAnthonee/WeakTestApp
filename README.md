@@ -99,9 +99,9 @@ root.
 * `node scripts/check-search-basics.js` fetches `robots.txt`, `sitemap.xml`
   and every listed page from the live site and lists any missing or repeated
   title or description. Pass `website` or a preview URL to check that instead.
-* `node --test tests/*.test.js` tests that check.
+* `python3 -m pytest tests` tests that check (needs Node and pytest).
 * `node --check website/js/*.js` catches syntax errors.
-* The `Website` GitHub Actions workflow runs both, plus Lighthouse CI on
+* The `Website` GitHub Actions workflow runs `check-links.js`, `check-seo.js` and the syntax check, plus Lighthouse CI on
   mobile with performance, accessibility and SEO required at 95 or higher.
 
 ## Search
